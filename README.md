@@ -1,34 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Luxe Threads
 
-## Getting Started
+A fashion storefront built with Next.js 16, React 19 and Zustand. Browse 20 sample products, save favourites and choose sizes and colours before adding items to the bag. Prices are in Indian rupees.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black) ![React](https://img.shields.io/badge/React-19-087EA4) ![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E)
 
-```bash
+![Luxe Threads desktop storefront with the summer collection](screenshots/home.png)
+
+[Mobile layout](screenshots/mobile.png) · [Admin demo](screenshots/admin.png) · [Shopping tests](tests/shopping.test.mjs)
+
+## Try the storefront
+
+Use Node.js 24 and npm. Open a terminal in the folder containing package.json.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Browsing, the bag and the wishlist work without credentials.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. Select **Shop Now** and open the Premium Linen Blend Shirt.
+2. Pick a size and tap the heart. Add the shirt to the bag.
+3. Add the same variant again to increase its quantity. A different size creates a separate line.
+4. Refresh the page and open the wishlist. Remove the saved product and check that the bag remains unchanged.
 
-## Learn More
+## Implementation
 
-To learn more about Next.js, take a look at the following resources:
+| Area | Design |
+| --- | --- |
+| [Catalogue](src/data/products.js) | Sample products with images, sizes, colours and discounts. Remote photos depend on Unsplash. Unavailable images show an LT placeholder. |
+| [Cart](src/lib/store/cartStore.js) | Groups by product, size and colour. Shipping costs ₹99 for a non-empty bag below ₹999 and is free from ₹999. |
+| [Wishlist](src/lib/store/wishlistStore.js) | Uses a shared Zustand store and local storage. Saved items stay in the current browser. |
+| [Accounts](src/app/api/auth/) | Next.js route handlers, MongoDB, Mongoose, bcryptjs and JWT cookies. |
+| [Admin](src/app/admin/) | Demonstration screens with sample and browser-side data. These pages do not enforce administrator access on the server. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Optional services
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copy [.env.example](.env.example) to `.env.local` and restart the development server after editing it. Keep the local file private.
 
-## Deploy on Vercel
+- Accounts require a development MongoDB connection in `MONGODB_URI` and a random `JWT_SECRET` of at least 32 characters. Generate a value with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+- For sandbox checkout, set `RAZORPAY_KEY_ID` and `NEXT_PUBLIC_RAZORPAY_KEY_ID` to the same test ID and set `RAZORPAY_KEY_SECRET` on the server only. The demo rejects live key IDs.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Quality checks
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Six Node tests covering variants, discounts, shipping and wishlist toggling |
+| `npm run lint` | ESLint checks |
+| `npm run build` | Build the Next.js application |
+| `npm start` | Serve the build locally |
+
+## Deployment scope
+
+Use a Next.js server or Vercel with the repository root as the project directory. Leave optional credentials unset for a catalogue-only preview. Use sample data only. MongoDB authentication and Razorpay sandbox transactions have not been verified in this snapshot.
+
+Before accepting orders, enforce administrator permissions on the server, calculate prices from a trusted server catalogue and persist orders and inventory in a database. The current checkout uses browser-supplied totals. The policy and contact pages are sample content.
+
+Maintained by [Marella Siva](https://github.com/marellasiva).

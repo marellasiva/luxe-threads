@@ -46,7 +46,7 @@ export default function Header() {
 
   const handleWishlistClick = (event) => {
     event.preventDefault();
-    router.push(isAuthenticated ? '/account/wishlist' : '/auth/login');
+    router.push('/account/wishlist');
   };
 
   const navLinks = [
@@ -94,7 +94,7 @@ export default function Header() {
               <User size={20} />
             </Link>
             <Link
-              href={isAuthenticated ? '/account/wishlist' : '/auth/login'}
+              href={'/account/wishlist'}
               className="header__action-btn hide-mobile"
               aria-label="Wishlist"
               id="wishlist-link"

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from '@/components/StoreImage';
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
@@ -23,53 +24,44 @@ const DEFAULT_COLORS = [
 ];
 
 export default function EditProductPage() {
-  const router = useRouter();
   const params = useParams();
-  const { hydrate, isHydrated, getProductById, updateProduct, deleteProduct } = useProductStore();
-
-  const [form, setForm] = useState(null);
-  const [imageUrls, setImageUrls] = useState([]);
-  const [selectedSizes, setSelectedSizes] = useState([]);
-  const [selectedColors, setSelectedColors] = useState([]);
-  const [features, setFeatures] = useState([]);
-  const [errors, setErrors] = useState({});
-  const [saving, setSaving] = useState(false);
-  const [showDelete, setShowDelete] = useState(false);
-
+  const { hydrate, isHydrated, getProductById } = useProductStore();
   useEffect(() => { hydrate(); }, [hydrate]);
-
-  useEffect(() => {
-    if (isHydrated && !form) {
-      const product = getProductById(params.id);
-      if (product) {
-        setForm({
-          name: product.name,
-          description: product.description,
-          category: product.category,
-          subcategory: product.subcategory || '',
-          basePrice: product.basePrice,
-          discountPercent: product.discountPercent || 0,
-          material: product.material || '',
-          care: product.care || '',
-          isNew: product.isNew || false,
-          isBestseller: product.isBestseller || false,
-        });
-        setImageUrls(product.images || ['']);
-        setSelectedSizes(product.sizes || []);
-        setSelectedColors(product.colors || []);
-        setFeatures(product.features || ['']);
-      }
-    }
-  }, [isHydrated, params.id, getProductById, form]);
-
+  const product = getProductById(params.id);
   if (!isHydrated) return <div style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>Loading...</div>;
-  if (!form) return (
+  if (!product) return (
     <div style={{ textAlign: 'center', padding: 60 }}>
       <h2 style={{ fontSize: 20, fontWeight: 600, marginBottom: 8 }}>Product Not Found</h2>
       <p style={{ color: '#64748b', marginBottom: 20 }}>The product you&apos;re looking for doesn&apos;t exist.</p>
       <Link href="/admin/products" style={{ color: '#6366f1', fontWeight: 500, textDecoration: 'none' }}>← Back to Products</Link>
     </div>
   );
+
+  return <ProductEditor key={params.id} product={product} params={params} />;
+}
+
+function ProductEditor({ product, params }) {
+  const router = useRouter();
+  const { updateProduct, deleteProduct } = useProductStore();
+  const [form, setForm] = useState({
+    name: product.name,
+    description: product.description,
+    category: product.category,
+    subcategory: product.subcategory || '',
+    basePrice: product.basePrice,
+    discountPercent: product.discountPercent || 0,
+    material: product.material || '',
+    care: product.care || '',
+    isNew: product.isNew || false,
+    isBestseller: product.isBestseller || false,
+  });
+  const [imageUrls, setImageUrls] = useState(product.images || ['']);
+  const [selectedSizes, setSelectedSizes] = useState(product.sizes || []);
+  const [selectedColors, setSelectedColors] = useState(product.colors || []);
+  const [features, setFeatures] = useState(product.features || ['']);
+  const [errors, setErrors] = useState({});
+  const [saving, setSaving] = useState(false);
+  const [showDelete, setShowDelete] = useState(false);
 
   const update = (field, value) => setForm({ ...form, [field]: value });
   const toggleSize = (size) => setSelectedSizes((prev) => prev.includes(size) ? prev.filter((s) => s !== size) : [...prev, size]);
@@ -214,7 +206,7 @@ export default function EditProductPage() {
                 <div style={{ marginTop: 12, display: 'flex', gap: 8 }}>
                   {imageUrls.filter((u) => u.trim()).map((url, i) => (
                     <div key={i} style={{ width: 64, height: 80, borderRadius: 6, overflow: 'hidden', backgroundColor: '#f1f5f9' }}>
-                      <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={(e) => { e.target.style.display = 'none'; }} />
+                      <Image width={128} height={128} unoptimized src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
                   ))}
                 </div>

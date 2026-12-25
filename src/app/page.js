@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import Image from 'next/image';
+import Image from '@/components/StoreImage';
 import Link from 'next/link';
 import TrendingProducts from '@/components/home/TrendingProducts';
 import NewsletterSection from '@/components/home/NewsletterSection';

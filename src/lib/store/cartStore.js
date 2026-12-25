@@ -118,7 +118,7 @@ export const useCartStore = create((set, get) => ({
 
   getShippingCost: () => {
     const subtotal = get().getSubtotal();
-    return subtotal >= 999 ? 0 : 99;
+    return subtotal === 0 || subtotal >= 999 ? 0 : 99;
   },
 
   getTotal: () => {

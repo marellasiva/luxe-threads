@@ -5,14 +5,14 @@ import { Plus, Pencil, Trash2, CheckCircle, XCircle } from 'lucide-react';
 import { useCouponStore } from '@/lib/store/couponStore';
 
 export default function AdminCouponsPage() {
-  const { coupons, hydrate, addCoupon, updateCoupon, deleteCoupon } = useCouponStore();
-  const [isMounted, setIsMounted] = useState(false);
+  const { coupons, hydrate, isHydrated: isMounted, addCoupon, updateCoupon, deleteCoupon } = useCouponStore();
+
   const [editCoupon, setEditCoupon] = useState(null);
   const [form, setForm] = useState({ code: '', type: 'percent', value: 10, minOrder: 999, active: true, description: '' });
 
   useEffect(() => {
     hydrate();
-    setIsMounted(true);
+    
   }, [hydrate]);
 
   const handleChange = (field, value) => {

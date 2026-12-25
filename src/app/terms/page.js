@@ -21,13 +21,13 @@ export default function TermsPage() {
             <li>Using the materials for any commercial purpose or for any public display</li>
             <li>Attempting to decompile or reverse engineer any software contained on LUXE THREADS</li>
             <li>Removing any copyright or other proprietary notations from the materials</li>
-            <li>Transferring the materials to another person or "mirroring" the materials on any other server</li>
+            <li>Transferring the materials to another person or &quot;mirroring&quot; the materials on any other server</li>
           </ul>
         </section>
 
         <section style={{ marginBottom: 'var(--space-12)' }}>
           <h2 className="heading-4" style={{ marginBottom: 'var(--space-4)' }}>3. Disclaimer</h2>
-          <p>The materials on LUXE THREADS website are provided on an 'as is' basis. LUXE THREADS makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
+          <p>The materials on LUXE THREADS website are provided on an &apos;as is&apos; basis. LUXE THREADS makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
         </section>
 
         <section style={{ marginBottom: 'var(--space-12)' }}>
@@ -42,7 +42,7 @@ export default function TermsPage() {
 
         <section style={{ marginBottom: 'var(--space-12)' }}>
           <h2 className="heading-4" style={{ marginBottom: 'var(--space-4)' }}>6. Links</h2>
-          <p>LUXE THREADS has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by LUXE THREADS of the site. Use of any such linked website is at the user's own risk.</p>
+          <p>LUXE THREADS has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by LUXE THREADS of the site. Use of any such linked website is at the user&apos;s own risk.</p>
         </section>
 
         <section style={{ marginBottom: 'var(--space-12)' }}>

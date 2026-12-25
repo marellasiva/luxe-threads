@@ -6,11 +6,11 @@ import { useCustomerStore } from '@/lib/store/customerStore';
 import { formatPrice } from '@/data/products';
 
 export default function AdminCustomersPage() {
-  const { customers, hydrate, deleteCustomer } = useCustomerStore();
-  const [isMounted, setIsMounted] = useState(false);
+  const { customers, hydrate, isHydrated: isMounted, deleteCustomer } = useCustomerStore();
+
   const [query, setQuery] = useState('');
 
-  useEffect(() => { hydrate(); setIsMounted(true); }, [hydrate]);
+  useEffect(() => { hydrate();  }, [hydrate]);
 
   const filtered = useMemo(() => {
     if (!query.trim()) return customers;

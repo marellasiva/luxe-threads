@@ -1,5 +1,6 @@
 'use client';
 
+import Image from '@/components/StoreImage';
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { Plus, Search, Pencil, Trash2, Filter, ChevronDown, AlertTriangle } from 'lucide-react';
@@ -193,7 +194,7 @@ export default function AdminProductsPage() {
                 width: 44, height: 44, borderRadius: 8,
                 overflow: 'hidden', backgroundColor: '#f1f5f9',
               }}>
-                <img src={product.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <Image width={48} height={48} src={product.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
 
               {/* Name */}

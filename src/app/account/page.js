@@ -109,7 +109,7 @@ export default function AccountPage() {
             <p style={{ fontSize: 'var(--text-base)', color: 'var(--color-gray-600)', marginBottom: 'var(--space-2)' }}>{user?.email}</p>
             <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-gray-500)', marginBottom: 'var(--space-1)' }}>{user?.phone}</p>
             <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-gold)', marginTop: 'var(--space-2)', fontWeight: 500 }}>
-              Member since {new Date(user?._id?.getTimestamp?.()?.toISOString?.() || user?.createdAt || Date.now()).toLocaleString('default', { month: 'long', year: 'numeric' })}
+              {user?.createdAt ? 'Member since ' + new Date(user.createdAt).toLocaleString('default', { month: 'long', year: 'numeric' }) : 'Member'}
             </p>
           </div>
 

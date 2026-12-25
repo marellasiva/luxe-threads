@@ -21,9 +21,10 @@ const saveWishlist = (items) => {
 
 export const useWishlistStore = create((set, get) => ({
   items: [],
+  isHydrated: false,
 
   hydrate: () => {
-    set({ items: getStoredWishlist() });
+    set({ items: getStoredWishlist(), isHydrated: true });
   },
 
   toggleItem: (product) => {

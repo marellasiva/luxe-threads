@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import Image from 'next/image';
+import Image from '@/components/StoreImage';
 import Link from 'next/link';
 import { Heart, Minus, Plus, ChevronDown, Star, Truck, RotateCcw, Shield } from 'lucide-react';
 import { getProductBySlug, products, formatPrice, getDiscountedPrice } from '@/data/products';
@@ -13,14 +13,17 @@ import ProductCard from '@/components/shop/ProductCard';
 
 export default function ProductDetailPage() {
   const params = useParams();
-  const product = getProductBySlug(params.slug);
+  return <ProductDetail key={params.slug} product={getProductBySlug(params.slug)} />;
+}
+
+function ProductDetail({ product }) {
 
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedSize, setSelectedSize] = useState('');
-  const [selectedColor, setSelectedColor] = useState(null);
+  const [selectedSize, setSelectedSize] = useState(product?.sizes?.[0] ?? '');
+  const [selectedColor, setSelectedColor] = useState(product?.colors?.[0] ?? null);
   const [quantity, setQuantity] = useState(1);
   const [addedToCart, setAddedToCart] = useState(false);
-  const [isWishlisted, setIsWishlisted] = useState(false);
+
   const [openAccordion, setOpenAccordion] = useState('description');
 
   const { addItem, hydrate } = useCartStore();
@@ -33,21 +36,7 @@ export default function ProductDetailPage() {
     hydrateWishlist();
   }, [hydrate, hydrateWishlist]);
 
-  useEffect(() => {
-    if (!product) return;
-
-    setSelectedImage(0);
-    const inWishlist = wishlistItems.some((item) => item.id === product.id);
-    setIsWishlisted(inWishlist);
-
-    if (product.colors?.length > 0) {
-      setSelectedColor(product.colors[0]);
-    }
-
-    if (product.sizes?.length > 0) {
-      setSelectedSize(product.sizes[0]);
-    }
-  }, [product, wishlistItems]);
+  const isWishlisted = wishlistItems.some(item => item.id === product?.id);
 
   if (!product) {
     return (
@@ -68,7 +57,7 @@ export default function ProductDetailPage() {
     if (!product) return;
     const nextItems = toggleItem(product);
     const wasAdded = nextItems.some((item) => item.id === product.id);
-    setIsWishlisted(wasAdded);
+
     addToast(
       wasAdded ? `Added "${product.name}" to Wishlist` : `Removed from Wishlist`,
       wasAdded ? 'success' : 'info'

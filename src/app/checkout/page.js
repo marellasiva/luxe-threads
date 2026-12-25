@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/StoreImage';
 import { Check, ChevronRight, MapPin, Package, Loader2 } from 'lucide-react';
 import { useCartStore } from '@/lib/store/cartStore';
 import { useCouponStore } from '@/lib/store/couponStore';
@@ -41,27 +41,21 @@ export default function CheckoutPage() {
 
   const loadRazorpayScript = () => {
     return new Promise((resolve) => {
-      console.log('📦 [Script] Checking Razorpay script...');
 
       if (typeof window === 'undefined') {
-        console.error('❌ [Script] Not in browser environment');
         return resolve(false);
       }
 
       if (window.Razorpay) {
-        console.log('✅ [Script] Razorpay already loaded');
         return resolve(true);
       }
 
-      console.log('📥 [Script] Loading Razorpay script from CDN...');
       const script = document.createElement('script');
       script.src = 'https://checkout.razorpay.com/v1/checkout.js';
       script.onload = () => {
-        console.log('✅ [Script] Razorpay script loaded successfully');
         resolve(true);
       };
       script.onerror = () => {
-        console.error('❌ [Script] Failed to load Razorpay script');
         resolve(false);
       };
       document.body.appendChild(script);
@@ -69,11 +63,9 @@ export default function CheckoutPage() {
   };
 
   const createRazorpayOrder = async (amount) => {
-    console.log('💳 [API] Creating Razorpay order with amount:', amount);
     
     try {
       const payload = { amount };
-      console.log('📤 [API] Request payload:', payload);
 
       const response = await fetch('/api/razorpay/order', {
         method: 'POST',
@@ -81,26 +73,16 @@ export default function CheckoutPage() {
         body: JSON.stringify(payload),
       });
 
-      console.log('📥 [API] Response status:', response.status, response.statusText);
-      console.log('📥 [API] Response headers:', {
-        contentType: response.headers.get('content-type'),
-        contentLength: response.headers.get('content-length'),
-      });
-
       // Try to clone the response to read it as both text and JSON
       const responseText = await response.text();
-      console.log('📥 [API] Raw response text:', responseText);
 
       if (!response.ok) {
         let errorData = {};
         try {
           errorData = responseText ? JSON.parse(responseText) : { error: `HTTP ${response.status}` };
         } catch (parseError) {
-          console.error('📥 [API] JSON parse error:', parseError.message);
           errorData = { error: responseText || `HTTP ${response.status}: ${response.statusText}` };
         }
-        console.error('❌ [API] Error response:', errorData);
-        console.error('❌ [API] Full response status:', response.status, response.statusText);
         throw new Error(errorData.error || `Failed to create order (HTTP ${response.status})`);
       }
 
@@ -108,21 +90,16 @@ export default function CheckoutPage() {
       try {
         order = JSON.parse(responseText);
       } catch (parseError) {
-        console.error('❌ [API] Failed to parse success response:', parseError.message);
         throw new Error('Invalid response from server');
       }
 
-      console.log('✅ [API] Order response:', order);
       return order;
     } catch (error) {
-      console.error('❌ [API] Fetch error:', error);
       throw error;
     }
   };
 
   const verifyPayment = async (payload) => {
-    console.log('🔐 [Verify] Verifying payment...');
-    console.log('📤 [Verify] Request payload:', payload);
 
     try {
       const response = await fetch('/api/razorpay/verify', {
@@ -131,34 +108,25 @@ export default function CheckoutPage() {
         body: JSON.stringify(payload),
       });
 
-      console.log('📥 [Verify] Response status:', response.status);
-      console.log('📥 [Verify] Response headers:', response.headers.get('content-type'));
-
       if (!response.ok) {
         let errorData = {};
         try {
           errorData = await response.json();
         } catch (e) {
           const textResponse = await response.text();
-          console.error('📥 [Verify] Raw text response:', textResponse);
           errorData = { error: textResponse || `HTTP ${response.status}` };
         }
-        console.error('❌ [Verify] Error response:', errorData);
-        console.error('❌ [Verify] Full response status:', response.status, response.statusText);
         throw new Error(errorData.error || 'Payment verification failed.');
       }
 
       const result = await response.json();
-      console.log('✅ [Verify] Verification result:', result);
       return result;
     } catch (error) {
-      console.error('❌ [Verify] Fetch error:', error);
       throw error;
     }
   };
 
   const openRazorpayCheckout = async (order) => {
-    console.log('🔓 [Razorpay] Opening checkout with order:', order.id);
 
     const options = {
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
@@ -177,8 +145,6 @@ export default function CheckoutPage() {
       },
       theme: { color: '#111827' },
       handler: async function (response) {
-        console.log('✅ [Razorpay] Payment handler called');
-        console.log('💰 [Razorpay] Payment response:', response);
 
         try {
           const verify = await verifyPayment({
@@ -187,21 +153,15 @@ export default function CheckoutPage() {
             razorpay_signature: response.razorpay_signature,
           });
 
-          console.log('🔍 [Razorpay] Verification result:', verify);
-
           if (verify.valid) {
-            console.log('✅ [Razorpay] Payment verified successfully');
             const num = `LT-2026-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
             setOrderNumber(num);
             clearCart();
             setStep(3);
-            console.log('🎉 [Razorpay] Order confirmation displayed, Order ID:', num);
           } else {
-            console.error('❌ [Razorpay] Verification failed');
             setPaymentError('Payment verification failed. Please contact support.');
           }
         } catch (error) {
-          console.error('❌ [Razorpay] Error in payment handler:', error.message);
           setPaymentError(error.message || 'An error occurred during payment processing.');
         } finally {
           setIsProcessing(false);
@@ -209,19 +169,15 @@ export default function CheckoutPage() {
       },
       modal: {
         ondismiss: () => {
-          console.log('⚠️ [Razorpay] Checkout modal dismissed by user');
           setIsProcessing(false);
         },
       },
     };
 
     try {
-      console.log('🚀 [Razorpay] Initializing Razorpay with key:', options.key ? '✓ Present' : '✗ Missing');
       const rzp = new window.Razorpay(options);
       rzp.open();
-      console.log('✅ [Razorpay] Checkout opened successfully');
     } catch (error) {
-      console.error('❌ [Razorpay] Error opening checkout:', error);
       setPaymentError('Unable to open payment checkout. Please try again.');
       setIsProcessing(false);
     }
@@ -273,28 +229,22 @@ export default function CheckoutPage() {
   };
 
   const handlePlaceOrder = async () => {
-    console.log('🚀 [Checkout] handlePlaceOrder called');
     
     // Validate cart
     if (items.length === 0) {
-      console.warn('⚠️ [Checkout] Cart is empty');
       setPaymentError('Your cart is empty. Please add items before checkout.');
       return;
     }
 
-    console.log('📦 [Checkout] Cart items:', items.length, 'Total:', total);
-
     // Validate payment amount
     if (!total || total <= 0) {
-      console.error('❌ [Checkout] Invalid total amount:', total);
       setPaymentError('Invalid order total. Please check your cart.');
       setIsProcessing(false);
       return;
     }
 
     // Check Razorpay key
-    if (!process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID) {
-      console.error('❌ [Checkout] Razorpay key not configured');
+    if (!process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID?.startsWith('rzp_test_')) {
       setPaymentError('Payment gateway not configured. Please contact support.');
       setIsProcessing(false);
       return;
@@ -304,22 +254,15 @@ export default function CheckoutPage() {
     setIsProcessing(true);
 
     try {
-      console.log('📥 [Checkout] Loading Razorpay script...');
       const loaded = await loadRazorpayScript();
       if (!loaded) {
-        console.error('❌ [Checkout] Failed to load Razorpay script');
         throw new Error('Unable to load Razorpay checkout. Please try again.');
       }
-      console.log('✅ [Checkout] Razorpay script loaded');
 
-      console.log('📤 [Checkout] Creating order with amount:', total);
       const order = await createRazorpayOrder(total);
-      console.log('✅ [Checkout] Order created:', order.id, 'Amount:', order.amount);
 
-      console.log('🔐 [Checkout] Opening Razorpay checkout...');
       await openRazorpayCheckout(order);
     } catch (error) {
-      console.error('❌ [Checkout] Error:', error.message, error);
       setPaymentError(error.message || 'Failed to create order. Please try again.');
       setIsProcessing(false);
     }

@@ -10,7 +10,7 @@ export default function PrivacyPage() {
       <div style={{ color: '#475569', lineHeight: 1.8 }}>
         <section style={{ marginBottom: 'var(--space-12)' }}>
           <h2 className="heading-4" style={{ marginBottom: 'var(--space-4)' }}>1. Introduction</h2>
-          <p>LUXE THREADS ("we", "our", or "us") operates the luxethreads.com website. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.</p>
+          <p>LUXE THREADS (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates the luxethreads.com website. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.</p>
         </section>
 
         <section style={{ marginBottom: 'var(--space-12)' }}>
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
 
         <section style={{ marginBottom: 'var(--space-12)' }}>
           <h2 className="heading-4" style={{ marginBottom: 'var(--space-4)' }}>5. Cookies</h2>
-          <p>We use cookies to enhance your user experience. Cookies are small files that a site or its service provider transfers to your computer's hard drive through your Web browser (if you allow). You can choose to disable cookies through your browser settings, but this may affect the functionality of our website.</p>
+          <p>We use cookies to enhance your user experience. Cookies are small files that a site or its service provider transfers to your computer&apos;s hard drive through your Web browser (if you allow). You can choose to disable cookies through your browser settings, but this may affect the functionality of our website.</p>
         </section>
 
         <section style={{ marginBottom: 'var(--space-12)' }}>
@@ -54,13 +54,13 @@ export default function PrivacyPage() {
         </section>
 
         <section style={{ marginBottom: 'var(--space-12)' }}>
-          <h2 className="heading-4" style={{ marginBottom: 'var(--space-4)' }}>7. Children's Privacy</h2>
+          <h2 className="heading-4" style={{ marginBottom: 'var(--space-4)' }}>7. Children&apos;s Privacy</h2>
           <p>Our Service does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13. If we become aware that a child under 13 has provided us with personal information, we immediately delete such information from our servers.</p>
         </section>
 
         <section style={{ marginBottom: 'var(--space-12)' }}>
           <h2 className="heading-4" style={{ marginBottom: 'var(--space-4)' }}>8. Changes to This Privacy Policy</h2>
-          <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "effective date" at the top of this Privacy Policy.</p>
+          <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;effective date&quot; at the top of this Privacy Policy.</p>
         </section>
 
         <section style={{ marginBottom: 'var(--space-12)' }}>

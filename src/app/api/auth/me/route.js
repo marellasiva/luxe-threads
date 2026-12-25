@@ -4,9 +4,12 @@ import connectDB from '@/lib/mongodb';
 import User from '@/lib/models/User';
 import jwt from 'jsonwebtoken';
 
-const SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
+const SECRET = process.env.JWT_SECRET;
 
 export async function GET(request) {
+  if (!SECRET || SECRET.length < 32 || !process.env.MONGODB_URI) {
+    return NextResponse.json({ error: 'Accounts are not configured for this demo.' }, { status: 503 });
+  }
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get('token')?.value;

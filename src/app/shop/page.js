@@ -94,7 +94,7 @@ export default function ShopPage() {
     }
 
     return result;
-  }, [sortBy, selectedCategories, selectedSizes, selectedPriceRange]);
+  }, [products, sortBy, selectedCategories, selectedSizes, selectedPriceRange]);
 
   return (
     <div className="page-enter" id="shop-page">

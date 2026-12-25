@@ -1,5 +1,6 @@
 'use client';
 
+import Image from '@/components/StoreImage';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -257,7 +258,7 @@ export default function AddProductPage() {
                 <div style={{ marginTop: 12, display: 'flex', gap: 8 }}>
                   {imageUrls.filter((u) => u.trim()).map((url, i) => (
                     <div key={i} style={{ width: 64, height: 80, borderRadius: 6, overflow: 'hidden', backgroundColor: '#f1f5f9', border: '1px solid #e2e8f0' }}>
-                      <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={(e) => { e.target.style.display = 'none'; }} />
+                      <Image width={128} height={128} unoptimized src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
                   ))}
                 </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from '@/components/StoreImage';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import {
@@ -118,7 +119,7 @@ export default function AdminDashboard() {
                     width: 40, height: 40, borderRadius: 8,
                     backgroundColor: '#f1f5f9', overflow: 'hidden', flexShrink: 0,
                   }}>
-                    <img src={product.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <Image width={48} height={48} src={product.images[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <div>
                     <p style={{ fontSize: 13, fontWeight: 500, color: '#0f172a' }}>{product.name}</p>

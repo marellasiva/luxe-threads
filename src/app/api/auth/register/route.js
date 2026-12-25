@@ -3,9 +3,12 @@ import connectDB from '@/lib/mongodb';
 import User from '@/lib/models/User';
 import jwt from 'jsonwebtoken';
 
-const SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
+const SECRET = process.env.JWT_SECRET;
 
 export async function POST(request) {
+  if (!SECRET || SECRET.length < 32 || !process.env.MONGODB_URI) {
+    return NextResponse.json({ error: 'Accounts are not configured for this demo.' }, { status: 503 });
+  }
   try {
     await connectDB();
 
@@ -71,9 +74,8 @@ export async function POST(request) {
 
     return response;
   } catch (error) {
-    console.error('Register error:', error);
     return NextResponse.json(
-      { error: error.message || 'Registration failed' },
+      { error: 'Registration failed' },
       { status: 500 }
     );
   }

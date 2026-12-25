@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/StoreImage';
 import { Heart, ChevronRight, Trash2, ShoppingBag } from 'lucide-react';
 import { useWishlistStore } from '@/lib/store/wishlistStore';
 import { useCartStore } from '@/lib/store/cartStore';
@@ -11,31 +11,12 @@ import { products } from '@/data/products';
 import ConfirmationModal from '@/components/ConfirmationModal';
 
 export default function WishlistPage() {
-  const { hydrate, toggleItem } = useWishlistStore();
-  const [items, setItems] = useState([]);
+  const { hydrate, toggleItem, items, isHydrated } = useWishlistStore();
   const { addItem: addToCart } = useCartStore();
   const { addToast } = useToast();
-  const [isHydrated, setIsHydrated] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
-  // Subscribe to store changes
-  useEffect(() => {
-    // Initial hydration
-    hydrate();
-    
-    // Subscribe to store updates
-    const unsubscribe = useWishlistStore.subscribe(
-      (state) => state.items,
-      (newItems) => {
-        console.log('Wishlist items updated:', newItems);
-        setItems(newItems);
-      }
-    );
-
-    setIsHydrated(true);
-
-    return () => unsubscribe();
-  }, [hydrate]);
+  useEffect(() => { hydrate(); }, [hydrate]);
 
   if (!isHydrated) {
     return (
@@ -63,16 +44,13 @@ export default function WishlistPage() {
   };
 
   const handleRemoveClick = (product) => {
-    console.log('Remove clicked for:', product.id, product.name);
     setConfirmDelete(product);
   };
 
   const handleConfirmRemove = () => {
     if (!confirmDelete) return;
-    console.log('Confirming removal of:', confirmDelete.id, confirmDelete.name);
     const removedProduct = confirmDelete;
-    const result = toggleItem(removedProduct);
-    console.log('After toggle, items are:', result);
+    toggleItem(removedProduct);
     addToast(`Removed "${removedProduct.name}" from Wishlist`, 'success');
     setConfirmDelete(null);
   };

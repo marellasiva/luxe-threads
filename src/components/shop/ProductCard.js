@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/StoreImage';
 import { Heart } from 'lucide-react';
 import { formatPrice, getDiscountedPrice } from '@/data/products';
 import { useWishlistStore } from '@/lib/store/wishlistStore';
@@ -14,26 +14,15 @@ export default function ProductCard({ product }) {
   const { hydrate, toggleItem } = useWishlistStore();
   const wishlistItems = useWishlistStore((state) => state.items);
   const { addToast } = useToast();
-  const [isWishlisted, setIsWishlisted] = useState(false);
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  useEffect(() => {
-    hydrate();
-    setIsHydrated(true);
-  }, [hydrate]);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-    const inWishlist = wishlistItems.some((item) => item.id === product.id);
-    setIsWishlisted(inWishlist);
-  }, [isHydrated, wishlistItems, product.id]);
+  const isWishlisted = wishlistItems.some(item => item.id === product.id);
+  useEffect(() => { hydrate(); }, [hydrate]);
 
   const handleWishlistToggle = (e) => {
     e.preventDefault();
     e.stopPropagation();
     toggleItem(product);
     const wouldBeInWishlist = !isWishlisted;
-    setIsWishlisted(wouldBeInWishlist);
+
     addToast(
       wouldBeInWishlist ? `Added "${product.name}" to Wishlist` : `Removed from Wishlist`,
       wouldBeInWishlist ? 'success' : 'info'
